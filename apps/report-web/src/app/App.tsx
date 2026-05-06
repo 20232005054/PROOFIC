@@ -3,6 +3,7 @@ import { ClarionWorkspace } from "../features/clarion-workspace/ClarionWorkspace
 import { DatasetsPage } from "../features/data-workspace/DatasetsPage";
 import { GenerationPage } from "../features/agent-generation/GenerationPage";
 import { PatternsPage } from "../features/pattern-registry/PatternsPage";
+import { TaskHistoryPage } from "../features/task-history/TaskHistoryPage";
 import { FabricWorkspace } from "../features/fabric-workspace/FabricWorkspace";
 import { sampleReportSource } from "../features/report-preview/sampleReport";
 import {
@@ -28,6 +29,10 @@ export function App() {
 
   if (window.location.pathname === "/patterns") {
     return <PatternsPage />;
+  }
+
+  if (window.location.pathname === "/tasks") {
+    return <TaskHistoryPage />;
   }
 
   return <ReportWorkbenchApp />;
@@ -158,6 +163,9 @@ function ReportWorkbenchApp() {
           </a>
           <a className="secondary-button topbar-link" href="/patterns" target="_blank" rel="noreferrer">
             Patterns
+          </a>
+          <a className="secondary-button topbar-link" href="/tasks" target="_blank" rel="noreferrer">
+            任务历史
           </a>
           <a className="secondary-button topbar-link" href="/datasets" target="_blank" rel="noreferrer">
             Datasets

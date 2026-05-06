@@ -1,0 +1,86 @@
+[
+  {
+    "id": "example_001",
+    "pattern": "baseline_characteristics",
+    "sap_text": "Table 14.2.1: Baseline Demographics and Clinical Characteristics. This table presents baseline demographics and clinical characteristics for all randomized subjects by treatment group. Variables include: Age (years): Mean, SD, Min, Max; Sex: n (%) for Male and Female; Race: n (%) for each category; Weight (kg): Mean, SD; Height (cm): Mean, SD; BMI (kg/m²): Mean, SD. Treatment groups: Drug A (N=150), Drug B (N=150), Placebo (N=150).",
+    "dsl_code": "summary AGE+SEX+RACE+WEIGHT+HEIGHT+BMI by TRT01A\n  pattern baseline_characteristics\n  use ADSL\n  population SAFFL\n  title \"Baseline Demographics and Clinical Characteristics\"\n  layout baseline_standard_layout\n  stats continuous=mean_sd_median_range categorical=n_pct\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_002",
+    "pattern": "analysis_population_counts",
+    "sap_text": "Table 14.1.1: Analysis Population Counts. This table summarizes the number and percentage of subjects in each analysis population by treatment group. Populations: Safety Population (SAFFL='Y'), Full Analysis Set (FASFL='Y'), Per-Protocol Set (PPROTFL='Y'). Dataset: ADSL.",
+    "dsl_code": "summary SAFFL+ITTFL+EFFFL by TRT01A\n  pattern analysis_population_counts\n  use ADSL\n  title \"Analysis Population Counts\"\n  layout group_plus_total_columns\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_003",
+    "pattern": "visitwise_efficacy_summary",
+    "sap_text": "Table 14.3.1: Endpoint Summary by Visit. This table presents the observed value and change from baseline for the primary endpoint by visit and treatment group. Statistics: n, mean, SD. Visits: Baseline, Week 4, Week 8, Week 12. Dataset: ADEFF. Population: EFFFL.",
+    "dsl_code": "summary AVAL+CHG by TRT01A\n  pattern visitwise_efficacy_summary\n  use ADEFF\n  population EFFFL\n  title \"Endpoint Summary by Visit\"\n  visit AVISIT\n  layout visit_rows_group_columns\n  method summary.mean_ci\n  report n, mean, sd\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_004",
+    "pattern": "all_vs_control_contrast",
+    "sap_text": "Table 14.3.2: Change from Baseline at Week 12. This table presents the treatment difference in change from baseline at Week 12. Method: Independent t-test. Reference group: Placebo. Statistics: Estimate, 95% CI, p-value. Dataset: ADEFF. Population: EFFFL.",
+    "dsl_code": "contrast CHG by TRT01A\n  pattern all_vs_control_contrast\n  use ADEFF\n  population EFFFL\n  title \"Change from Baseline at Week 12\"\n  compare all_vs_control reference \"Placebo\"\n  method ttest.independent\n  report estimate, ci95, p_value\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_005",
+    "pattern": "decision_contrast",
+    "sap_text": "Table 14.3.3: Week 12 Superiority Decision. This table presents the superiority test for change from baseline at Week 12. Hypothesis: Drug A is superior to Placebo (lower is better). Alpha: 0.025 (one-sided). Method: Independent t-test. Dataset: ADEFF. Population: EFFFL.",
+    "dsl_code": "contrast CHG by TRT01A\n  pattern decision_contrast\n  use ADEFF\n  population EFFFL\n  title \"Week 12 Superiority Decision\"\n  compare all_vs_control reference \"Placebo\"\n  method ttest.independent\n  superiority lower_better 0\n  alpha 0.025\n  sidedness one_sided\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_006",
+    "pattern": "ancova_effect_table",
+    "sap_text": "Table 14.3.4: ANCOVA Treatment Effect. This table presents the adjusted treatment effect using ANCOVA with baseline as covariate. Model: CHG ~ TRT01A + BASE. Statistics: Difference, 95% CI, p-value. Dataset: ADEFF. Population: EFFFL.",
+    "dsl_code": "model CHG ~ TRT01A + BASE\n  pattern ancova_effect_table\n  use ADEFF\n  population EFFFL\n  title \"ANCOVA Treatment Effect\"\n  layout model_effect_layout\n  report difference, ci95, p_value\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_007",
+    "pattern": "adverse_event_overview",
+    "sap_text": "Table 14.4.1: Adverse Event Overview. This table summarizes the number and percentage of subjects with any adverse event, serious adverse event, severe adverse event, and treatment-related adverse event by treatment group. Dataset: ADAE. Population: SAFFL.",
+    "dsl_code": "summary USUBJID by TRT01A\n  pattern adverse_event_overview\n  use ADAE\n  population SAFFL\n  overview teae TRTEMFL = \"Y\"\n  overview serious AESER = \"Y\"\n  overview severe AESEV = \"SEVERE\"\n  overview related RELGR1 = \"Y\"\n  title \"Adverse Event Overview\"\n  layout safety_overview_layout\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_008",
+    "pattern": "ae_soc_pt_summary",
+    "sap_text": "Table 14.4.2: Treatment-Emergent Adverse Events by SOC and Preferred Term. This table presents the number and percentage of subjects with treatment-emergent adverse events by system organ class and preferred term. Dataset: ADAE. Population: SAFFL. Filter: TRTEMFL='Y'.",
+    "dsl_code": "summary AESEQ by TRT01A, AEBODSYS, AEDECOD\n  pattern ae_soc_pt_summary\n  use ADAE\n  population SAFFL\n  where TRTEMFL = \"Y\"\n  title \"Treatment-Emergent Adverse Events by SOC and Preferred Term\"\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_009",
+    "pattern": "mixed_effect_visit_table",
+    "sap_text": "Table 14.3.5: MMRM Fixed Effects. This table presents the fixed effects from a mixed model for repeated measures (MMRM). Model: CHG ~ TRT01A + AVISIT + TRT01A*AVISIT + BASE. Repeated measure: AVISIT within USUBJID. Covariance: AR(1). Statistics: Estimate, SE, DF, t-value, 95% CI, p-value. Dataset: ADEFF. Population: EFFFL.",
+    "dsl_code": "model CHG ~ TRT01A + AVISIT + TRT01A*AVISIT + BASE\n  pattern mixed_effect_visit_table\n  use ADEFF\n  population EFFFL\n  subject USUBJID\n  repeated AVISIT within USUBJID covariance=ar1\n  title \"MMRM Fixed Effects\"\n  layout model_coefficient_layout\n  report estimate, se, df, t_value, ci95, p_value\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_010",
+    "pattern": "adverse_event_listing",
+    "sap_text": "Listing 16.2.1: Adverse Event Listing. This listing presents all treatment-emergent adverse events with subject ID, treatment, SOC, preferred term, start date, end date, severity, and seriousness. Dataset: ADAE. Population: SAFFL. Filter: TRTEMFL='Y'. Sort: USUBJID, AESTDTC, AEDECOD.",
+    "dsl_code": "listing USUBJID+TRT01A+AEBODSYS+AEDECOD+AESTDTC+AEENDTC+AESEV+AESER\n  pattern adverse_event_listing\n  use ADAE\n  population SAFFL\n  where TRTEMFL = \"Y\"\n  title \"Adverse Event Listing\"\n  sort USUBJID+AESTDTC+AEDECOD\n  group TRT01A\n  layout subject_event_listing\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_011",
+    "pattern": "model_lsmean_contrast_table",
+    "sap_text": "Table 14.3.6: MMRM Week 12 LSMean Difference. This table presents the least squares mean difference at Week 12 from MMRM. Model: CHG ~ TRT01A + AVISIT + TRT01A*AVISIT + BASE. Repeated measure: AVISIT within USUBJID. Covariance: AR(1). Comparison: Drug A vs Placebo at Week 12. Non-inferiority margin: 5 (lower is better). Alpha: 0.025 (one-sided). Dataset: ADEFF. Population: EFFFL.",
+    "dsl_code": "contrast CHG by TRT01A, AVISIT\n  pattern model_lsmean_contrast_table\n  use ADEFF\n  population EFFFL\n  where AVISIT = \"Week 12\"\n  method mmrm.fit\n  subject USUBJID\n  repeated AVISIT within USUBJID covariance=ar1\n  adjust BASE\n  response_visits exclude \"Baseline\"\n  title \"MMRM Week 12 LSMean Difference\"\n  compare reference \"Placebo\" vs \"Drug A\"\n  non_inferiority lower_better 5\n  alpha 0.025\n  sidedness one_sided\nend",
+    "quality_score": 0.95
+  },
+  {
+    "id": "example_012",
+    "pattern": "all_vs_control_contrast",
+    "sap_text": "Table 14.5.1: ORR Risk Difference. This table presents the objective response rate (ORR) risk difference between treatment groups. ORR definition: CR or PR. Method: Newcombe confidence interval, Fisher exact test. Reference group: Drug B. Dataset: ADTUMOR. Population: EFFFL. Visit: Best overall response.",
+    "dsl_code": "contrast BOR by TRT01A\n  pattern all_vs_control_contrast\n  use ADTUMOR\n  population EFFFL\n  where AVISIT = \"Best overall\"\n  title \"ORR Risk Difference: Best Overall Response\"\n  compare all_vs_control reference \"Drug B\"\n  success values \"CR\", \"PR\"\n  effect risk_difference\n  ci method newcombe\n  test fisher\n  group_ci method Wilson\n  report estimate, ci95, p_value\nend",
+    "quality_score": 0.95
+  }
+]

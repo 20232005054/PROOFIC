@@ -154,6 +154,12 @@ export function GenerationPage() {
           <a className="secondary-button topbar-link" href="/">
             Workbench
           </a>
+          <a className="secondary-button topbar-link" href="/patterns">
+            Patterns
+          </a>
+          <a className="secondary-button topbar-link" href="/tasks">
+            任务历史
+          </a>
           <a className="secondary-button topbar-link" href="/datasets">
             Datasets
           </a>

@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 
 from app.config.settings import settings
-from app.api import generation, validation, health, patterns
+from app.api import generation, validation, health, patterns, tasks
 
 # 创建FastAPI应用
 app = FastAPI(
@@ -47,6 +47,7 @@ app.include_router(health.router, prefix="/api", tags=["健康检查"])
 app.include_router(generation.router, prefix="/api", tags=["DSL生成"])
 app.include_router(validation.router, prefix="/api", tags=["DSL验证"])
 app.include_router(patterns.router, prefix="/api", tags=["Pattern Registry"])
+app.include_router(tasks.router, prefix="/api", tags=["任务管理"])
 
 
 @app.get("/")

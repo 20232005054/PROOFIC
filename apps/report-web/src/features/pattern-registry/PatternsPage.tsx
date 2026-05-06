@@ -30,6 +30,9 @@ export function PatternsPage() {
           <a className="secondary-button topbar-link" href="/generate">
             Agent生成
           </a>
+          <a className="secondary-button topbar-link" href="/tasks">
+            任务历史
+          </a>
           <a className="secondary-button topbar-link" href="/datasets">
             Datasets
           </a>
