@@ -1,6 +1,7 @@
 import { type CSSProperties, type PointerEvent, useRef, useState } from "react";
 import { ClarionWorkspace } from "../features/clarion-workspace/ClarionWorkspace";
 import { DatasetsPage } from "../features/data-workspace/DatasetsPage";
+import { GenerationPage } from "../features/agent-generation/GenerationPage";
 import { FabricWorkspace } from "../features/fabric-workspace/FabricWorkspace";
 import { sampleReportSource } from "../features/report-preview/sampleReport";
 import {
@@ -18,6 +19,10 @@ import type { CompileReportRequest, CompileReportResponse } from "../shared/cont
 export function App() {
   if (window.location.pathname === "/datasets") {
     return <DatasetsPage />;
+  }
+
+  if (window.location.pathname === "/generate") {
+    return <GenerationPage />;
   }
 
   return <ReportWorkbenchApp />;
@@ -143,6 +148,9 @@ function ReportWorkbenchApp() {
       <header className="topbar topbar-with-actions">
         <strong>Proofic Report</strong>
         <nav className="topbar-actions" aria-label="Primary">
+          <a className="secondary-button topbar-link" href="/generate" target="_blank" rel="noreferrer">
+            Agent生成
+          </a>
           <a className="secondary-button topbar-link" href="/datasets" target="_blank" rel="noreferrer">
             Datasets
           </a>
