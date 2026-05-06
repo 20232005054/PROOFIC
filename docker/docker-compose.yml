@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # Python Agent服务
+  agent-service:
+    build:
+      context: ../backend
+      dockerfile: ../docker/agent-service.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - QWEN_API_KEY=${QWEN_API_KEY}
+      - PROOFIC_API_URL=http://proofic-web:3000
+      - POSTGRES_HOST=postgres
+      - REDIS_HOST=redis
+      - WEAVIATE_URL=http://weaviate:8080
+    depends_on:
+      - postgres
+      - redis
+      - weaviate
+    volumes:
+      - ../backend:/app
+      - ../knowledge:/knowledge
+    networks:
+      - clinical-network
+    restart: unless-stopped
+
+  # PostgreSQL数据库
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=clinical_dsl
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - clinical-network
+    restart: unless-stopped
+
+  # Redis缓存
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - clinical-network
+    restart: unless-stopped
+
+  # Weaviate向量数据库
+  weaviate:
+    image: semitechnologies/weaviate:1.23.0
+    environment:
+      - AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED=true
+      - PERSISTENCE_DATA_PATH=/var/lib/weaviate
+      - QUERY_DEFAULTS_LIMIT=25
+      - DEFAULT_VECTORIZER_MODULE=none
+    ports:
+      - "8080:8080"
+    volumes:
+      - weaviate-data:/var/lib/weaviate
+    networks:
+      - clinical-network
+    restart: unless-stopped
+
+  # Proofic前端（可选，用于开发）
+  # proofic-web:
+  #   build:
+  #     context: ../apps/report-web
+  #   ports:
+  #     - "3000:80"
+  #   networks:
+  #     - clinical-network
+
+volumes:
+  postgres-data:
+  redis-data:
+  weaviate-data:
+
+networks:
+  clinical-network:
+    driver: bridge
