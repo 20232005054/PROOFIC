@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 
 from app.config.settings import settings
-from app.api import generation, validation, health
+from app.api import generation, validation, health, patterns
 
 # 创建FastAPI应用
 app = FastAPI(
@@ -46,6 +46,7 @@ async def shutdown_event():
 app.include_router(health.router, prefix="/api", tags=["健康检查"])
 app.include_router(generation.router, prefix="/api", tags=["DSL生成"])
 app.include_router(validation.router, prefix="/api", tags=["DSL验证"])
+app.include_router(patterns.router, prefix="/api", tags=["Pattern Registry"])
 
 
 @app.get("/")
