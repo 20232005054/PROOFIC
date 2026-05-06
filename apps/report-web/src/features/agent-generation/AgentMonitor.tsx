@@ -17,6 +17,7 @@ const AGENT_NAMES: Record<string, string> = {
   semantic_mapping: "🔗 语义映射",
   dsl_generation: "⚙️ DSL生成",
   validation: "✅ 验证",
+  wasm_validation: "🔬 WASM验证",
   optimization: "🚀 优化",
   review: "👁️ 审核",
 };
