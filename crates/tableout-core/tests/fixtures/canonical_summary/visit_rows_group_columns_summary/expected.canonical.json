@@ -1,0 +1,201 @@
+{
+  "table_id": "tbl-visit-summary",
+  "grammar_kind": "summary",
+  "projection_pattern": "visit_rows_group_columns",
+  "semantic_unit_ids": ["statement:0:target:AVAL"],
+  "row_axes": [
+    {
+      "role": "analysis_variable",
+      "source_dimension": null,
+      "members": [
+        {
+          "member_id": "semantic_unit:statement:0:target:AVAL",
+          "label": "AVAL"
+        }
+      ]
+    },
+    {
+      "role": "visit",
+      "source_dimension": "AVISIT",
+      "members": [
+        {
+          "member_id": "group:AVISIT:Baseline",
+          "label": "Baseline"
+        },
+        {
+          "member_id": "group:AVISIT:Week 4",
+          "label": "Week 4"
+        }
+      ]
+    }
+  ],
+  "column_axes": [
+    {
+      "role": "treatment",
+      "source_dimension": "TRT01A",
+      "members": [
+        {
+          "member_id": "group:TRT01A:Placebo",
+          "label": "Placebo"
+        },
+        {
+          "member_id": "group:TRT01A:Drug",
+          "label": "Drug"
+        }
+      ]
+    }
+  ],
+  "metric_keys": ["n", "mean"],
+  "cell_slots": [
+    {
+      "slot_id": "statement:0:target:AVAL:group:AVISIT:Baseline:group:TRT01A:Placebo:n",
+      "row_path": ["semantic_unit:statement:0:target:AVAL", "group:AVISIT:Baseline"],
+      "column_path": ["group:TRT01A:Placebo", "metrics:primary", "n"],
+      "metric_key": "n",
+      "semantic_unit_id": "statement:0:target:AVAL",
+      "method_key": "summary.mean_ci",
+      "dimensions": [
+        { "key": "AVISIT", "value": "Baseline" },
+        { "key": "TRT01A", "value": "Placebo" }
+      ]
+    },
+    {
+      "slot_id": "statement:0:target:AVAL:group:AVISIT:Baseline:group:TRT01A:Placebo:mean",
+      "row_path": ["semantic_unit:statement:0:target:AVAL", "group:AVISIT:Baseline"],
+      "column_path": ["group:TRT01A:Placebo", "metrics:primary", "mean"],
+      "metric_key": "mean",
+      "semantic_unit_id": "statement:0:target:AVAL",
+      "method_key": "summary.mean_ci",
+      "dimensions": [
+        { "key": "AVISIT", "value": "Baseline" },
+        { "key": "TRT01A", "value": "Placebo" }
+      ]
+    },
+    {
+      "slot_id": "statement:0:target:AVAL:group:AVISIT:Baseline:group:TRT01A:Drug:n",
+      "row_path": ["semantic_unit:statement:0:target:AVAL", "group:AVISIT:Baseline"],
+      "column_path": ["group:TRT01A:Drug", "metrics:primary", "n"],
+      "metric_key": "n",
+      "semantic_unit_id": "statement:0:target:AVAL",
+      "method_key": "summary.mean_ci",
+      "dimensions": [
+        { "key": "AVISIT", "value": "Baseline" },
+        { "key": "TRT01A", "value": "Drug" }
+      ]
+    },
+    {
+      "slot_id": "statement:0:target:AVAL:group:AVISIT:Baseline:group:TRT01A:Drug:mean",
+      "row_path": ["semantic_unit:statement:0:target:AVAL", "group:AVISIT:Baseline"],
+      "column_path": ["group:TRT01A:Drug", "metrics:primary", "mean"],
+      "metric_key": "mean",
+      "semantic_unit_id": "statement:0:target:AVAL",
+      "method_key": "summary.mean_ci",
+      "dimensions": [
+        { "key": "AVISIT", "value": "Baseline" },
+        { "key": "TRT01A", "value": "Drug" }
+      ]
+    },
+    {
+      "slot_id": "statement:0:target:AVAL:group:AVISIT:Week 4:group:TRT01A:Placebo:n",
+      "row_path": ["semantic_unit:statement:0:target:AVAL", "group:AVISIT:Week 4"],
+      "column_path": ["group:TRT01A:Placebo", "metrics:primary", "n"],
+      "metric_key": "n",
+      "semantic_unit_id": "statement:0:target:AVAL",
+      "method_key": "summary.mean_ci",
+      "dimensions": [
+        { "key": "AVISIT", "value": "Week 4" },
+        { "key": "TRT01A", "value": "Placebo" }
+      ]
+    },
+    {
+      "slot_id": "statement:0:target:AVAL:group:AVISIT:Week 4:group:TRT01A:Placebo:mean",
+      "row_path": ["semantic_unit:statement:0:target:AVAL", "group:AVISIT:Week 4"],
+      "column_path": ["group:TRT01A:Placebo", "metrics:primary", "mean"],
+      "metric_key": "mean",
+      "semantic_unit_id": "statement:0:target:AVAL",
+      "method_key": "summary.mean_ci",
+      "dimensions": [
+        { "key": "AVISIT", "value": "Week 4" },
+        { "key": "TRT01A", "value": "Placebo" }
+      ]
+    },
+    {
+      "slot_id": "statement:0:target:AVAL:group:AVISIT:Week 4:group:TRT01A:Drug:n",
+      "row_path": ["semantic_unit:statement:0:target:AVAL", "group:AVISIT:Week 4"],
+      "column_path": ["group:TRT01A:Drug", "metrics:primary", "n"],
+      "metric_key": "n",
+      "semantic_unit_id": "statement:0:target:AVAL",
+      "method_key": "summary.mean_ci",
+      "dimensions": [
+        { "key": "AVISIT", "value": "Week 4" },
+        { "key": "TRT01A", "value": "Drug" }
+      ]
+    },
+    {
+      "slot_id": "statement:0:target:AVAL:group:AVISIT:Week 4:group:TRT01A:Drug:mean",
+      "row_path": ["semantic_unit:statement:0:target:AVAL", "group:AVISIT:Week 4"],
+      "column_path": ["group:TRT01A:Drug", "metrics:primary", "mean"],
+      "metric_key": "mean",
+      "semantic_unit_id": "statement:0:target:AVAL",
+      "method_key": "summary.mean_ci",
+      "dimensions": [
+        { "key": "AVISIT", "value": "Week 4" },
+        { "key": "TRT01A", "value": "Drug" }
+      ]
+    }
+  ],
+  "execution_nodes": [
+    {
+      "node_id": "table:summary.mean_ci:Baseline:Placebo",
+      "method_key": "summary.mean_ci",
+      "package": "stats-summary",
+      "result_contract": {
+        "semantic_unit_id": "statement:0:target:AVAL",
+        "metrics": ["n", "mean"],
+        "dimensions": [
+          { "key": "AVISIT", "value": "Baseline" },
+          { "key": "TRT01A", "value": "Placebo" }
+        ]
+      }
+    },
+    {
+      "node_id": "table:summary.mean_ci:Baseline:Drug",
+      "method_key": "summary.mean_ci",
+      "package": "stats-summary",
+      "result_contract": {
+        "semantic_unit_id": "statement:0:target:AVAL",
+        "metrics": ["n", "mean"],
+        "dimensions": [
+          { "key": "AVISIT", "value": "Baseline" },
+          { "key": "TRT01A", "value": "Drug" }
+        ]
+      }
+    },
+    {
+      "node_id": "table:summary.mean_ci:Week_4:Placebo",
+      "method_key": "summary.mean_ci",
+      "package": "stats-summary",
+      "result_contract": {
+        "semantic_unit_id": "statement:0:target:AVAL",
+        "metrics": ["n", "mean"],
+        "dimensions": [
+          { "key": "AVISIT", "value": "Week 4" },
+          { "key": "TRT01A", "value": "Placebo" }
+        ]
+      }
+    },
+    {
+      "node_id": "table:summary.mean_ci:Week_4:Drug",
+      "method_key": "summary.mean_ci",
+      "package": "stats-summary",
+      "result_contract": {
+        "semantic_unit_id": "statement:0:target:AVAL",
+        "metrics": ["n", "mean"],
+        "dimensions": [
+          { "key": "AVISIT", "value": "Week 4" },
+          { "key": "TRT01A", "value": "Drug" }
+        ]
+      }
+    }
+  ]
+}

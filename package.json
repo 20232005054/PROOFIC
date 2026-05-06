@@ -1,0 +1,27 @@
+{
+  "name": "tableout",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build:wasm:report:facade": "wasm-pack build crates/report-wasm --target web --no-opt --out-dir ../../apps/report-web/public/wasm/report-wasm",
+    "build:wasm:tableout:only": "wasm-pack build crates/tableout-wasm --target web --no-opt --out-dir ../../apps/report-web/public/wasm/tableout-wasm",
+    "build:wasm:figureout:only": "wasm-pack build crates/figureout-wasm --target web --no-opt --out-dir ../../apps/report-web/public/wasm/figureout-wasm",
+    "build:wasm:tableout:facade": "npm run build:wasm:tableout",
+    "build:wasm:figureout:facade": "npm run build:wasm:figureout",
+    "build:wasm:report": "npm run build:wasm:report:facade",
+    "build:wasm:tableout": "npm run build:wasm:tableout:only && npm run build:wasm:report:facade",
+    "build:wasm:figureout": "npm run build:wasm:figureout:only && npm run build:wasm:report:facade",
+    "build:wasm:stats": "wasm-pack build crates/stats/hypothesis-tests-wasm --target web --no-opt --out-dir ../../../apps/report-web/public/wasm/stats-hypothesis-tests",
+    "build:wasm:stats-summary": "wasm-pack build crates/stats/summary-wasm --target web --no-opt --out-dir ../../../apps/report-web/public/wasm/stats-summary",
+    "build:wasm:stats-linear": "wasm-pack build crates/stats/linear-models-wasm --target web --no-opt --out-dir ../../../apps/report-web/public/wasm/stats-linear-models",
+    "build:wasm:stats-mixed": "wasm-pack build crates/stats/mixed-effects-wasm --target web --no-opt --out-dir ../../../apps/report-web/public/wasm/stats-mixed-effects",
+    "build:wasm:stats-survival": "wasm-pack build crates/stats/survival-wasm --target web --no-opt --out-dir ../../../apps/report-web/public/wasm/stats-survival",
+    "build:wasm": "npm run build:wasm:tableout:only && npm run build:wasm:figureout:only && npm run build:wasm:report:facade && npm run build:wasm:stats && npm run build:wasm:stats-summary && npm run build:wasm:stats-linear && npm run build:wasm:stats-mixed && npm run build:wasm:stats-survival",
+    "dev:web": "npm --prefix apps/report-web run dev --",
+    "build:web": "npm --prefix apps/report-web run build",
+    "check:web": "npm --prefix apps/report-web run check",
+    "check:rust": "cargo check",
+    "check": "npm run check:rust"
+  }
+}

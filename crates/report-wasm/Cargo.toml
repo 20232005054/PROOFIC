@@ -1,0 +1,12 @@
+[package]
+name = "report-wasm"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+report-core = { path = "../report-core" }
+serde_json.workspace = true
+wasm-bindgen.workspace = true

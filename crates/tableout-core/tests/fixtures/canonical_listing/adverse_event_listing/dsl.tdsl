@@ -1,0 +1,11 @@
+listing USUBJID+TRT01A+AEBODSYS+AEDECOD+AESTDTC+AEENDTC+AESEV+AESER
+  pattern adverse_event_listing
+  use ADAE
+  population SAFFL
+  where TRTEMFL == "Y"
+  sort USUBJID+AESTDTC+AEDECOD
+  group TRT01A
+  mask AESEV
+  layout subject_event_listing
+  title "Adverse Event Listing"
+end

@@ -1,0 +1,9 @@
+contrast AGE by TRT01A
+  use ADSL
+  population ITTFL
+  compare all_vs_control reference "Placebo"
+  effect difference
+  equivalence 12
+  method auto
+  layout decision_contrast
+end

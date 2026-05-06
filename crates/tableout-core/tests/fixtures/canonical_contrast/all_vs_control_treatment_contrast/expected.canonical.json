@@ -1,0 +1,248 @@
+{
+  "table_id": "tbl-all-vs-control-treatment",
+  "grammar_kind": "contrast",
+  "semantic_unit_ids": [
+    "statement:0:target:CHG:comparison:all_vs_control"
+  ],
+  "comparison_units": [
+    {
+      "comparison_unit_id": "statement:0:comparison:all_vs_control",
+      "family": "all_vs_control",
+      "group_variable": "TRT01A",
+      "reference": "Placebo"
+    }
+  ],
+  "row_axes": [
+    {
+      "role": "comparison",
+      "source_dimension": "TRT01A",
+      "members": [
+        {
+          "member_id": "comparison:TRT01A:Low_Dose_vs_Placebo",
+          "label": "Low Dose vs Placebo"
+        },
+        {
+          "member_id": "comparison:TRT01A:High_Dose_vs_Placebo",
+          "label": "High Dose vs Placebo"
+        }
+      ]
+    }
+  ],
+  "metric_keys": [
+    "reference_group",
+    "reference_n",
+    "reference_value_ci95",
+    "comparator_group",
+    "comparator_n",
+    "comparator_value_ci95",
+    "estimate",
+    "ci95",
+    "p_value"
+  ],
+  "cell_slots": [
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:reference_group",
+      "row_path": ["comparison:TRT01A:Low_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "reference_group"],
+      "metric_key": "reference_group",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:Low_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:reference_n",
+      "row_path": ["comparison:TRT01A:Low_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "reference_n"],
+      "metric_key": "reference_n",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:Low_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:reference_value_ci95",
+      "row_path": ["comparison:TRT01A:Low_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "reference_value_ci95"],
+      "metric_key": "reference_value_ci95",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:Low_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:comparator_group",
+      "row_path": ["comparison:TRT01A:Low_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "comparator_group"],
+      "metric_key": "comparator_group",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:Low_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:comparator_n",
+      "row_path": ["comparison:TRT01A:Low_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "comparator_n"],
+      "metric_key": "comparator_n",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:Low_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:comparator_value_ci95",
+      "row_path": ["comparison:TRT01A:Low_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "comparator_value_ci95"],
+      "metric_key": "comparator_value_ci95",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:Low_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:estimate",
+      "row_path": ["comparison:TRT01A:Low_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "estimate"],
+      "metric_key": "estimate",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:Low_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:ci95",
+      "row_path": ["comparison:TRT01A:Low_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "ci95"],
+      "metric_key": "ci95",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:Low_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:p_value",
+      "row_path": ["comparison:TRT01A:Low_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "p_value"],
+      "metric_key": "p_value",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:Low_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:reference_group",
+      "row_path": ["comparison:TRT01A:High_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "reference_group"],
+      "metric_key": "reference_group",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:High_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:reference_n",
+      "row_path": ["comparison:TRT01A:High_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "reference_n"],
+      "metric_key": "reference_n",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:High_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:reference_value_ci95",
+      "row_path": ["comparison:TRT01A:High_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "reference_value_ci95"],
+      "metric_key": "reference_value_ci95",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:High_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:comparator_group",
+      "row_path": ["comparison:TRT01A:High_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "comparator_group"],
+      "metric_key": "comparator_group",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:High_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:comparator_n",
+      "row_path": ["comparison:TRT01A:High_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "comparator_n"],
+      "metric_key": "comparator_n",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:High_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:comparator_value_ci95",
+      "row_path": ["comparison:TRT01A:High_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "comparator_value_ci95"],
+      "metric_key": "comparator_value_ci95",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:High_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:estimate",
+      "row_path": ["comparison:TRT01A:High_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "estimate"],
+      "metric_key": "estimate",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:High_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:ci95",
+      "row_path": ["comparison:TRT01A:High_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "ci95"],
+      "metric_key": "ci95",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:High_Dose_vs_Placebo" }]
+    },
+    {
+      "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:p_value",
+      "row_path": ["comparison:TRT01A:High_Dose_vs_Placebo"],
+      "column_path": ["metrics:primary", "p_value"],
+      "metric_key": "p_value",
+      "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+      "method_key": "ttest.independent",
+      "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:High_Dose_vs_Placebo" }]
+    }
+  ],
+  "execution_nodes": [
+    {
+      "node_id": "table:ttest.independent:comparison:TRT01A:Low_Dose_vs_Placebo",
+      "method_key": "ttest.independent",
+      "package": "stats-hypothesis-tests",
+      "result_contract": {
+        "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+        "metrics": [
+          "reference_group",
+          "reference_n",
+          "reference_value_ci95",
+          "comparator_group",
+          "comparator_n",
+          "comparator_value_ci95",
+          "estimate",
+          "ci95",
+          "p_value"
+        ],
+        "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:Low_Dose_vs_Placebo" }]
+      }
+    },
+    {
+      "node_id": "table:ttest.independent:comparison:TRT01A:High_Dose_vs_Placebo",
+      "method_key": "ttest.independent",
+      "package": "stats-hypothesis-tests",
+      "result_contract": {
+        "semantic_unit_id": "statement:0:target:CHG:comparison:all_vs_control",
+        "metrics": [
+          "reference_group",
+          "reference_n",
+          "reference_value_ci95",
+          "comparator_group",
+          "comparator_n",
+          "comparator_value_ci95",
+          "estimate",
+          "ci95",
+          "p_value"
+        ],
+        "dimensions": [{ "key": "comparison_id", "value": "comparison:TRT01A:High_Dose_vs_Placebo" }]
+      }
+    }
+  ]
+}

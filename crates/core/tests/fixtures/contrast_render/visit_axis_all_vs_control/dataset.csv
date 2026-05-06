@@ -1,0 +1,13 @@
+USUBJID,TRT01A,AVISIT,AGE
+01,Placebo,Baseline,10
+02,Placebo,Baseline,12
+03,Low Dose,Baseline,14
+04,Low Dose,Baseline,16
+05,High Dose,Baseline,18
+06,High Dose,Baseline,20
+01,Placebo,Week 12,11
+02,Placebo,Week 12,13
+03,Low Dose,Week 12,15
+04,Low Dose,Week 12,17
+05,High Dose,Week 12,19
+06,High Dose,Week 12,21

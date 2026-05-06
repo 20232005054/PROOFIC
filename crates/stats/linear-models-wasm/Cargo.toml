@@ -1,0 +1,13 @@
+[package]
+name = "stats-linear-models-wasm"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+stats-linear-models = { path = "../linear-models" }
+serde_json.workspace = true
+wasm-bindgen.workspace = true

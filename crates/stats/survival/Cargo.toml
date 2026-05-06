@@ -1,0 +1,11 @@
+[package]
+name = "stats-survival"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+report-shared = { path = "../../report-shared" }
+stats-model-kernel = { path = "../model-kernel", default-features = false }
+serde.workspace = true
+serde_json.workspace = true

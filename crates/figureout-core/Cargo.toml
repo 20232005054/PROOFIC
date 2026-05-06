@@ -1,0 +1,10 @@
+[package]
+name = "figureout-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+report-shared = { path = "../report-shared" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

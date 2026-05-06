@@ -1,0 +1,9 @@
+summary AVAL by TRT01A
+  pattern visitwise_efficacy_summary
+  use ADEFF
+  title "Visitwise AVAL Summary"
+  visit AVISIT
+  layout visit_rows_group_columns
+  method summary.mean_ci
+  report n, mean
+end

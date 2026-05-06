@@ -1,0 +1,9 @@
+contrast CHG by TRT01A
+  pattern all_vs_control_contrast
+  use ADEFF
+  population EFFFL
+  title "All vs Placebo Change from Baseline"
+  compare all_vs_control reference "Placebo"
+  method ttest.independent
+  report estimate, ci95, p_value
+end

@@ -1,0 +1,13 @@
+[package]
+name = "stats-mixed-effects-wasm"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+stats-mixed-effects = { path = "../mixed-effects" }
+serde_json.workspace = true
+wasm-bindgen.workspace = true

@@ -1,0 +1,5 @@
+contrast AGE by TRT01A
+  use ADSL
+  visit AVISIT
+  compare all_vs_control reference "Placebo"
+end

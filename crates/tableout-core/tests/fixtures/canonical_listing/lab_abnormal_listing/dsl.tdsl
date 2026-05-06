@@ -1,0 +1,9 @@
+listing USUBJID+TRT01A+AVISIT+PARAM+AVAL+ANRIND
+  pattern lab_abnormal_listing
+  use ADLB
+  population SAFFL
+  where ANRIND != "NORMAL"
+  sort USUBJID+AVISITN+PARAM
+  layout subject_visit_record_listing
+  title "Laboratory Abnormality Listing"
+end

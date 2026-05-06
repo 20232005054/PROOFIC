@@ -1,0 +1,115 @@
+# Subject Disposition and Analysis Sets
+
+## Analysis Population Counts
+
+```{tableout #tbl-population-counts}
+summary SAFFL+ITTFL+EFFFL by TRT01A
+  pattern analysis_population_counts
+  use ADSL
+  title "Analysis Population Counts"
+  layout group_plus_total_columns
+end
+```
+
+## Disposition Summary
+
+```{tableout #tbl-disposition-summary}
+summary USUBJID by TRT01A, EOSSTT / DCSREAS
+  pattern disposition_summary
+  use ADSL
+  population SAFFL
+  title "Disposition Summary"
+  layout sectioned_category_rows
+end
+```
+
+## Subject Listing
+
+```{tableout #lst-subject}
+listing USUBJID+TRT01A+AGE+SEX+RACE+REGION+SITEID
+  pattern subject_listing
+  use ADSL
+  population SAFFL
+  title "Subject Listing"
+  sort TRT01A+USUBJID
+  group TRT01A
+  layout grouped_listing
+end
+```
+
+## Disposition Listing
+
+```{tableout #lst-disp}
+listing USUBJID+TRT01A+EOSSTT+EOSDTC+DCSREAS
+  pattern disposition_listing
+  use ADSL
+  population SAFFL
+  title "Disposition Listing"
+  sort TRT01A+USUBJID
+  group TRT01A
+  layout grouped_listing
+end
+```
+
+# Baseline Characteristics
+
+## Demographics and Baseline Disease Characteristics
+
+```{tableout #tbl-baseline}
+summary AGE + SEX + REGION by TRT01A
+  pattern baseline_characteristics
+  use ADEFF
+  population EFFFL
+  title "Baseline Characteristics"
+  layout baseline_standard_layout
+  stats continuous=mean_sd_median_range categorical=n_pct
+end
+```
+
+# Efficacy Tables
+
+## Visitwise Observed Value and Change
+
+```{tableout #tbl-visit-aval}
+summary AVAL + CHG by TRT01A
+  pattern visitwise_efficacy_summary
+  use ADEFF
+  population EFFFL
+  title "Observed Value and Change by Visit"
+  visit AVISIT
+  layout visit_rows_group_columns
+  row_header inline
+  method summary.mean_ci
+  report n, mean
+end
+```
+
+## Primary Week 12 Treatment Difference
+
+```{tableout #tbl-week12}
+contrast CHG by TRT01A
+  pattern all_vs_control_contrast
+  use ADEFF
+  population EFFFL
+  title "Change from Baseline at Week 12"
+  compare all_vs_control reference "Placebo"
+  method ttest.independent
+  report estimate, ci95, p_value
+end
+```
+
+## Primary Week 12 Superiority Decision
+
+```{tableout #tbl-week12-superiority}
+contrast CHG by TRT01A
+  pattern decision_contrast
+  use ADEFF
+  population EFFFL
+  title "Week 12 Superiority Decision"
+  compare all_vs_control reference "Placebo"
+  method ttest.independent
+  superiority lower_better 0
+  alpha 0.025
+  sidedness one_sided
+end
+```

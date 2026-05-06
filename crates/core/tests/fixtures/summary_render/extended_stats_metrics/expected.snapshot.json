@@ -1,0 +1,70 @@
+{
+  "table_id": "summary.current",
+  "title": "Summary Table",
+  "dataset_name": "ADSL",
+  "block_kind": "summary",
+  "context": [
+    {
+      "label": "By",
+      "value": "TRT01A"
+    }
+  ],
+  "column_header_layers": [
+    [
+      "TRT01A",
+      "TRT01A",
+      "TRT01A"
+    ],
+    [
+      "A",
+      "B",
+      "Total"
+    ]
+  ],
+  "body_rows": [
+    {
+      "row_headers": [
+        "AGE",
+        "AGE"
+      ],
+      "values": [
+        "XX | XX.X (XX.X) | XX.X (XX.X, XX.X) | XX.X, XX.X",
+        "XX | XX.X (XX.X) | XX.X (XX.X, XX.X) | XX.X, XX.X",
+        "XX | XX.X (XX.X) | XX.X (XX.X, XX.X) | XX.X, XX.X"
+      ]
+    },
+    {
+      "row_headers": [
+        "",
+        ""
+      ],
+      "values": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "row_headers": [
+        "SEX",
+        "Male"
+      ],
+      "values": [
+        "XX | XX.X%",
+        "XX | XX.X%",
+        "XX | XX.X%"
+      ]
+    },
+    {
+      "row_headers": [
+        "SEX",
+        "Female"
+      ],
+      "values": [
+        "XX | XX.X%",
+        "XX | XX.X%",
+        "XX | XX.X%"
+      ]
+    }
+  ]
+}

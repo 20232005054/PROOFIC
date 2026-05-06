@@ -1,0 +1,14 @@
+[package]
+name = "tableout-wasm"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+report-shared = { path = "../report-shared" }
+serde.workspace = true
+tableout-core = { path = "../tableout-core" }
+serde_json.workspace = true
+wasm-bindgen.workspace = true

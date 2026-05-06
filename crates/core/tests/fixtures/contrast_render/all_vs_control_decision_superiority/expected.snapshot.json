@@ -1,0 +1,27 @@
+{
+  "table_id": "contrast.age.trt01a",
+  "title": "Contrast AGE by TRT01A",
+  "dataset_name": "ADSL",
+  "block_kind": "contrast",
+  "context": [
+    { "label": "Method", "value": "auto" },
+    { "label": "Response", "value": "AGE" },
+    { "label": "Shell", "value": "Decision Contrast" },
+    { "label": "Compare Strategy", "value": "All vs Control" },
+    { "label": "Decision Rule", "value": "Lower CI > 0" }
+  ],
+  "column_header_layers": [
+    ["Reference", "Reference", "Reference", "Comparator", "Comparator", "Comparator", "Contrast", "Contrast", "Contrast", "Contrast"],
+    ["Group", "N", "Value (95% CI)", "Group", "N", "Value (95% CI)", "Estimate", "95% CI", "P Value", "Decision"]
+  ],
+  "body_rows": [
+    {
+      "row_headers": ["Low Dose vs Placebo"],
+      "values": ["Placebo", "3", "11.000 [9.868, 12.132]", "Low Dose", "3", "21.000 [19.868, 22.132]", "10.000", "[8.400, 11.600]", "0.0000", "Superiority established"]
+    },
+    {
+      "row_headers": ["High Dose vs Placebo"],
+      "values": ["Placebo", "3", "11.000 [9.868, 12.132]", "High Dose", "3", "12.000 [10.868, 13.132]", "1.000", "[-0.600, 2.600]", "0.2207", "Superiority not established"]
+    }
+  ]
+}

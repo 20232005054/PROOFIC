@@ -1,0 +1,31 @@
+use serde::Serialize;
+
+#[derive(Debug, Clone, Serialize)]
+pub struct RMSTRegressionResult {
+    pub tau: f64,
+    pub ci_level: f64,
+    pub n_total: usize,
+    pub n_used: usize,
+    pub p: usize,
+    pub intercept_included: bool,
+    pub rmst_full_sample: f64,
+    pub pseudo_values: Vec<f64>,
+    pub coefficient_names: Vec<String>,
+    pub variable_names: Option<Vec<String>>,
+    pub coefficients: Vec<f64>,
+    pub standard_errors: Vec<f64>,
+    pub z_values: Vec<f64>,
+    pub p_values: Vec<f64>,
+    pub ci_lower: Vec<f64>,
+    pub ci_upper: Vec<f64>,
+    pub residuals: Vec<f64>,
+    pub residual_df: usize,
+    pub residual_std_error: f64,
+    pub rss: f64,
+    pub tss: f64,
+    pub r_squared: f64,
+    pub adj_r_squared: f64,
+    pub wald_chi_square: Option<f64>,
+    pub wald_df: usize,
+    pub wald_p_value: Option<f64>,
+}

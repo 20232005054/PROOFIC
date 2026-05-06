@@ -1,0 +1,13 @@
+[package]
+name = "stats-hypothesis-tests"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+report-shared = { path = "../../report-shared" }
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+statrs.workspace = true
+thiserror.workspace = true

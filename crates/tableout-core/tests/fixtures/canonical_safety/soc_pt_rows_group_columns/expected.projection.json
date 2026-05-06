@@ -1,0 +1,53 @@
+{
+  "table_id": "tbl-ae-soc-pt",
+  "projection_pattern": "nested_category_rows",
+  "row_axes": [
+    {
+      "role": "system_organ_class",
+      "source_dimension": "AEBODSYS"
+    },
+    {
+      "role": "preferred_term",
+      "source_dimension": "AEDECOD"
+    }
+  ],
+  "column_axes": [
+    {
+      "role": "treatment",
+      "source_dimension": "TRT01A"
+    }
+  ],
+  "row_paths": [
+    ["group:AEBODSYS:Gastrointestinal disorders"],
+    ["group:AEBODSYS:Gastrointestinal disorders", "group:AEDECOD:Diarrhea"],
+    ["group:AEBODSYS:Gastrointestinal disorders", "group:AEDECOD:Nausea"],
+    ["group:AEBODSYS:Respiratory disorders"],
+    ["group:AEBODSYS:Respiratory disorders", "group:AEDECOD:Cough"],
+    ["group:AEBODSYS:Respiratory disorders", "group:AEDECOD:Dyspnea"]
+  ],
+  "column_paths": [
+    ["group:TRT01A:Drug A", "metrics:primary", "n_pct"],
+    ["group:TRT01A:Drug B", "metrics:primary", "n_pct"],
+    ["group:TRT01A:Placebo", "metrics:primary", "n_pct"]
+  ],
+  "execution_node_ids": [
+    "table:summary.count:Respiratory_disorders:Placebo",
+    "table:summary.count:Respiratory_disorders:Drug_A",
+    "table:summary.count:Respiratory_disorders:Drug_B",
+    "table:summary.count:Respiratory_disorders:Cough:Placebo",
+    "table:summary.count:Respiratory_disorders:Cough:Drug_A",
+    "table:summary.count:Respiratory_disorders:Cough:Drug_B",
+    "table:summary.count:Respiratory_disorders:Dyspnea:Placebo",
+    "table:summary.count:Respiratory_disorders:Dyspnea:Drug_A",
+    "table:summary.count:Respiratory_disorders:Dyspnea:Drug_B",
+    "table:summary.count:Gastrointestinal_disorders:Placebo",
+    "table:summary.count:Gastrointestinal_disorders:Drug_A",
+    "table:summary.count:Gastrointestinal_disorders:Drug_B",
+    "table:summary.count:Gastrointestinal_disorders:Nausea:Placebo",
+    "table:summary.count:Gastrointestinal_disorders:Nausea:Drug_A",
+    "table:summary.count:Gastrointestinal_disorders:Nausea:Drug_B",
+    "table:summary.count:Gastrointestinal_disorders:Diarrhea:Placebo",
+    "table:summary.count:Gastrointestinal_disorders:Diarrhea:Drug_A",
+    "table:summary.count:Gastrointestinal_disorders:Diarrhea:Drug_B"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "table_id": "contrast.age.trt01a",
+  "title": "Contrast AGE by TRT01A",
+  "dataset_name": "ADSL",
+  "block_kind": "contrast",
+  "context": [
+    {
+      "label": "Method",
+      "value": "ancova"
+    },
+    {
+      "label": "Response",
+      "value": "AGE"
+    },
+    {
+      "label": "Shell",
+      "value": "Visit Contrast"
+    },
+    {
+      "label": "Compare Strategy",
+      "value": "All vs Control"
+    },
+    {
+      "label": "Decision Rule",
+      "value": "None"
+    }
+  ],
+  "column_header_layers": [
+    [
+      "Reference",
+      "Reference",
+      "Reference",
+      "Comparator",
+      "Comparator",
+      "Comparator",
+      "Contrast",
+      "Contrast",
+      "Contrast"
+    ],
+    [
+      "Group",
+      "N",
+      "Value (95% CI)",
+      "Group",
+      "N",
+      "Value (95% CI)",
+      "Estimate",
+      "95% CI",
+      "P Value"
+    ]
+  ],
+  "body_rows": [
+    {
+      "row_headers": [
+        "Baseline",
+        "Low Dose vs Placebo"
+      ],
+      "values": [
+        "Placebo",
+        "2",
+        "11.000 [9.040, 12.960]",
+        "Low Dose",
+        "2",
+        "15.000 [13.040, 16.960]",
+        "4.000",
+        "[1.228, 6.772]",
+        "0.0047"
+      ]
+    },
+    {
+      "row_headers": [
+        "Baseline",
+        "High Dose vs Placebo"
+      ],
+      "values": [
+        "Placebo",
+        "2",
+        "11.000 [9.040, 12.960]",
+        "High Dose",
+        "2",
+        "19.000 [17.040, 20.960]",
+        "8.000",
+        "[5.228, 10.772]",
+        "0.0000"
+      ]
+    },
+    {
+      "row_headers": [
+        "Week 12",
+        "Low Dose vs Placebo"
+      ],
+      "values": [
+        "Placebo",
+        "2",
+        "12.000 [10.040, 13.960]",
+        "Low Dose",
+        "2",
+        "16.000 [14.040, 17.960]",
+        "4.000",
+        "[1.228, 6.772]",
+        "0.0047"
+      ]
+    },
+    {
+      "row_headers": [
+        "Week 12",
+        "High Dose vs Placebo"
+      ],
+      "values": [
+        "Placebo",
+        "2",
+        "12.000 [10.040, 13.960]",
+        "High Dose",
+        "2",
+        "20.000 [18.040, 21.960]",
+        "8.000",
+        "[5.228, 10.772]",
+        "0.0000"
+      ]
+    }
+  ]
+}

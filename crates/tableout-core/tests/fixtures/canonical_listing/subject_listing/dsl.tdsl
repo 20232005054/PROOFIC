@@ -1,0 +1,8 @@
+listing USUBJID+TRT01A+AGE+SEX+RACE
+  pattern subject_listing
+  use ADSL
+  population SAFFL
+  sort USUBJID
+  layout subject_record_listing
+  title "Subject Listing"
+end

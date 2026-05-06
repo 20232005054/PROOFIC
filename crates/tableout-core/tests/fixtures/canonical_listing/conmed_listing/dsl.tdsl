@@ -1,0 +1,8 @@
+listing USUBJID+TRT01A+CMDECOD+CMSTDTC+CMENDTC
+  pattern conmed_listing
+  use ADCM
+  population SAFFL
+  sort USUBJID+CMSTDTC+CMDECOD
+  layout subject_event_listing
+  title "Concomitant Medication Listing"
+end

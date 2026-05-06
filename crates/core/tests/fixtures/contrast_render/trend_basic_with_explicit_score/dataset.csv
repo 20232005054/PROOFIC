@@ -1,0 +1,10 @@
+USUBJID,TRT01A,ITTFL,DOSE,AGE
+01,Placebo,Y,0,10
+02,Placebo,Y,0,11
+03,Placebo,Y,0,12
+04,Low Dose,Y,2,20
+05,Low Dose,Y,2,21
+06,Low Dose,Y,2,22
+07,High Dose,Y,1,30
+08,High Dose,Y,1,31
+09,High Dose,Y,1,32

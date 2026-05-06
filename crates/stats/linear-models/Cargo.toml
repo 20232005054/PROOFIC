@@ -1,0 +1,14 @@
+[package]
+name = "stats-linear-models"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+report-shared = { path = "../../report-shared" }
+stats-model-kernel = { path = "../model-kernel" }
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+statrs.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,122 @@
+{
+  "contract_version": "bound_table.v1",
+  "table_id": "tbl-visit-summary",
+  "title": "Visitwise AVAL Summary",
+  "subtitle": "ADEFF by analysis_variable, AVISIT",
+  "row_header_label": "Statistic",
+  "display": {
+    "row_header_layout": "cascade",
+    "cell_alignment": "center"
+  },
+  "column_header_layers": [
+    ["Placebo", "Placebo", "Drug", "Drug"],
+    ["N", "Mean", "N", "Mean"]
+  ],
+  "body_rows": [
+    {
+      "row_id": "section:AVAL",
+      "row_depth": 0,
+      "row_headers": ["AVAL"],
+      "values": [
+        {
+          "slot_id": "section:AVAL:section_cell:0",
+          "metric_key": "section",
+          "text": "",
+          "status": "bound",
+          "atom_id": null
+        },
+        {
+          "slot_id": "section:AVAL:section_cell:1",
+          "metric_key": "section",
+          "text": "",
+          "status": "bound",
+          "atom_id": null
+        },
+        {
+          "slot_id": "section:AVAL:section_cell:2",
+          "metric_key": "section",
+          "text": "",
+          "status": "bound",
+          "atom_id": null
+        },
+        {
+          "slot_id": "section:AVAL:section_cell:3",
+          "metric_key": "section",
+          "text": "",
+          "status": "bound",
+          "atom_id": null
+        }
+      ]
+    },
+    {
+      "row_id": "semantic_unit:statement:0:target:AVAL/group:AVISIT:Baseline",
+      "row_depth": 1,
+      "row_headers": ["AVAL", "Baseline"],
+      "values": [
+        {
+          "slot_id": "statement:0:target:AVAL:group:AVISIT:Baseline:group:TRT01A:Placebo:n",
+          "metric_key": "n",
+          "text": "10",
+          "status": "bound",
+          "atom_id": "summary:Baseline:Placebo:n"
+        },
+        {
+          "slot_id": "statement:0:target:AVAL:group:AVISIT:Baseline:group:TRT01A:Placebo:mean",
+          "metric_key": "mean",
+          "text": "1.250",
+          "status": "bound",
+          "atom_id": "summary:Baseline:Placebo:mean"
+        },
+        {
+          "slot_id": "statement:0:target:AVAL:group:AVISIT:Baseline:group:TRT01A:Drug:n",
+          "metric_key": "n",
+          "text": "12",
+          "status": "bound",
+          "atom_id": "summary:Baseline:Drug:n"
+        },
+        {
+          "slot_id": "statement:0:target:AVAL:group:AVISIT:Baseline:group:TRT01A:Drug:mean",
+          "metric_key": "mean",
+          "text": "1.100",
+          "status": "bound",
+          "atom_id": "summary:Baseline:Drug:mean"
+        }
+      ]
+    },
+    {
+      "row_id": "semantic_unit:statement:0:target:AVAL/group:AVISIT:Week 4",
+      "row_depth": 1,
+      "row_headers": ["AVAL", "Week 4"],
+      "values": [
+        {
+          "slot_id": "statement:0:target:AVAL:group:AVISIT:Week 4:group:TRT01A:Placebo:n",
+          "metric_key": "n",
+          "text": "9",
+          "status": "bound",
+          "atom_id": "summary:Week 4:Placebo:n"
+        },
+        {
+          "slot_id": "statement:0:target:AVAL:group:AVISIT:Week 4:group:TRT01A:Placebo:mean",
+          "metric_key": "mean",
+          "text": "1.800",
+          "status": "bound",
+          "atom_id": "summary:Week 4:Placebo:mean"
+        },
+        {
+          "slot_id": "statement:0:target:AVAL:group:AVISIT:Week 4:group:TRT01A:Drug:n",
+          "metric_key": "n",
+          "text": "11",
+          "status": "bound",
+          "atom_id": "summary:Week 4:Drug:n"
+        },
+        {
+          "slot_id": "statement:0:target:AVAL:group:AVISIT:Week 4:group:TRT01A:Drug:mean",
+          "metric_key": "mean",
+          "text": "2.400",
+          "status": "bound",
+          "atom_id": "summary:Week 4:Drug:mean"
+        }
+      ]
+    }
+  ]
+}

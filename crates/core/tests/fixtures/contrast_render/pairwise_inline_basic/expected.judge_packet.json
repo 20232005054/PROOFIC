@@ -1,0 +1,29 @@
+{
+  "table_id": "contrast.age.trt01a",
+  "block_kind": "contrast",
+  "rubric_version": "rendered-table-semantic-judge-v1",
+  "dsl_source": "contrast AGE by TRT01A\n  use ADSL\n  population ITTFL\n  compare pairwise\n  effect difference\n  method auto\n  report contrast_basic\n  layout inline_contrast\nend",
+  "expectation": "这张表应展开全部两两比较，行轴是一行一个 comparison。列应使用 Reference / Comparator / Contrast 复合表头，并在 Reference / Comparator 下分别展示 Group、N、组内结果，再展示 estimate、95% CI、P 值等比较结果。\n",
+  "snapshot": {
+    "table_id": "contrast.age.trt01a",
+    "title": "Contrast AGE by TRT01A",
+    "dataset_name": "ADSL",
+    "block_kind": "contrast",
+    "context": [
+      { "label": "Method", "value": "auto" },
+      { "label": "Response", "value": "AGE" },
+      { "label": "Shell", "value": "Inline Contrast" },
+      { "label": "Compare Strategy", "value": "Pairwise" },
+      { "label": "Decision Rule", "value": "None" }
+    ],
+    "column_header_layers": [
+      ["Reference", "Reference", "Reference", "Comparator", "Comparator", "Comparator", "Contrast", "Contrast", "Contrast"],
+      ["Group", "N", "Value (95% CI)", "Group", "N", "Value (95% CI)", "Estimate", "95% CI", "P Value"]
+    ],
+    "body_rows": [
+      { "row_headers": ["Low Dose vs Placebo"], "values": ["Placebo", "3", "11.000 [9.868, 12.132]", "Low Dose", "3", "21.000 [19.868, 22.132]", "10.000", "[8.400, 11.600]", "0.0000"] },
+      { "row_headers": ["High Dose vs Placebo"], "values": ["Placebo", "3", "11.000 [9.868, 12.132]", "High Dose", "3", "12.000 [10.868, 13.132]", "1.000", "[-0.600, 2.600]", "0.2207"] },
+      { "row_headers": ["High Dose vs Low Dose"], "values": ["Low Dose", "3", "21.000 [19.868, 22.132]", "High Dose", "3", "12.000 [10.868, 13.132]", "-9.000", "[-10.600, -7.400]", "0.0000"] }
+    ]
+  }
+}

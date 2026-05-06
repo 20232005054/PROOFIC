@@ -1,0 +1,27 @@
+{
+  "table_id": "contrast.age.trt01a",
+  "block_kind": "contrast",
+  "rubric_version": "rendered-table-semantic-judge-v1",
+  "dsl_source": "contrast AGE by TRT01A\n  use ADSL\n  population ITTFL\n  score DOSE\n  compare trend\n  effect difference\n  method auto\n  report trend_basic\n  layout inline_contrast\nend",
+  "expectation": "这张表应只有一个趋势比较结果，不应展开成多个 pairwise 行；列应体现 trend_basic 的 estimate、test statistic、p value 和 method。这里显式 author 了 score DOSE，结果应反映 DOSE 分值而不是完全依赖 TRT01A 的 domain 顺序。\n",
+  "snapshot": {
+    "table_id": "contrast.age.trt01a",
+    "title": "Contrast AGE by TRT01A",
+    "dataset_name": "ADSL",
+    "block_kind": "contrast",
+    "context": [
+      { "label": "Method", "value": "auto" },
+      { "label": "Response", "value": "AGE" },
+      { "label": "Shell", "value": "Inline Contrast" },
+      { "label": "Compare Strategy", "value": "Trend" },
+      { "label": "Decision Rule", "value": "None" }
+    ],
+    "column_header_layers": [
+      ["Contrast", "Contrast", "Contrast", "Contrast"],
+      ["Estimate", "P Value", "Test Statistic", "Method"]
+    ],
+    "body_rows": [
+      { "row_headers": ["AGE"], "values": ["5.000", "0.1292", "1.517", "trend_test"] }
+    ]
+  }
+}

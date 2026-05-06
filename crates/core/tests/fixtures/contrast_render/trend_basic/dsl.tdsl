@@ -1,0 +1,9 @@
+contrast AGE by TRT01A
+  use ADSL
+  population ITTFL
+  compare trend
+  effect difference
+  method auto
+  report trend_basic
+  layout inline_contrast
+end

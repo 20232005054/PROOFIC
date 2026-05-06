@@ -1,0 +1,7 @@
+summary AGE+SEX by TRT01A
+  use ADSL
+  stats continuous=mean_sd
+  stats categorical=count_pct
+  compare by TRT01A method=auto
+  show total
+end

@@ -1,0 +1,6 @@
+summary AGE+SEX
+  use ADSL
+  stats continuous=mean_sd
+  stats categorical=count_pct
+  show total
+end

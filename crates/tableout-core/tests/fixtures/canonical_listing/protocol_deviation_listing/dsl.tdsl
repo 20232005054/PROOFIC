@@ -1,0 +1,8 @@
+listing USUBJID+TRT01A+DVTERM+DVSTDTC+DVDECOD
+  pattern protocol_deviation_listing
+  use ADDV
+  population SAFFL
+  sort USUBJID+DVSTDTC+DVTERM
+  layout subject_event_listing
+  title "Protocol Deviation Listing"
+end

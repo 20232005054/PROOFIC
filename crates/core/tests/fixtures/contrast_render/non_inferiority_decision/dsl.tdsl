@@ -1,0 +1,11 @@
+contrast AGE by TRT01A
+  use ADSL
+  population ITTFL
+  compare all_vs_control reference "Placebo"
+  effect difference
+  non_inferiority higher_better 5
+  alpha 0.025
+  sidedness one_sided
+  method auto
+  layout decision_contrast
+end

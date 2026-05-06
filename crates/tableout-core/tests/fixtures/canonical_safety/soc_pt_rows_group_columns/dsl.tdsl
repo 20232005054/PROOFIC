@@ -1,0 +1,4 @@
+summary AESEQ by TRT01A, AEBODSYS, AEDECOD
+  pattern ae_soc_pt_summary
+  use ADAE
+end

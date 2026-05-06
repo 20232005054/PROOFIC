@@ -1,0 +1,177 @@
+{
+  "contract_version": "bound_table.v1",
+  "table_id": "tbl-all-vs-control-treatment",
+  "title": "All vs Placebo Change from Baseline",
+  "subtitle": "ADEFF / EFFFL by TRT01A",
+  "row_header_label": "Comparison",
+  "display": {
+    "row_header_layout": "inline",
+    "cell_alignment": "center"
+  },
+  "column_header_layers": [
+    [
+      "Reference",
+      "Reference",
+      "Reference",
+      "Comparator",
+      "Comparator",
+      "Comparator",
+      "Contrast",
+      "Contrast",
+      "Contrast"
+    ],
+    [
+      "Group",
+      "N",
+      "LSMean (95% CI)",
+      "Group",
+      "N",
+      "LSMean (95% CI)",
+      "Estimate",
+      "95% CI",
+      "P Value"
+    ]
+  ],
+  "body_rows": [
+    {
+      "row_id": "comparison:TRT01A:Low_Dose_vs_Placebo",
+      "row_depth": 0,
+      "row_headers": ["Low Dose vs Placebo"],
+      "values": [
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:reference_group",
+          "metric_key": "reference_group",
+          "text": "Placebo",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:Low_Dose_vs_Placebo:reference_group"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:reference_n",
+          "metric_key": "reference_n",
+          "text": "40",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:Low_Dose_vs_Placebo:reference_n"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:reference_value_ci95",
+          "metric_key": "reference_value_ci95",
+          "text": "10.000 [8.500, 11.500]",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:Low_Dose_vs_Placebo:reference_value_ci95"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:comparator_group",
+          "metric_key": "comparator_group",
+          "text": "Low Dose",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:Low_Dose_vs_Placebo:comparator_group"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:comparator_n",
+          "metric_key": "comparator_n",
+          "text": "42",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:Low_Dose_vs_Placebo:comparator_n"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:comparator_value_ci95",
+          "metric_key": "comparator_value_ci95",
+          "text": "8.000 [6.600, 9.400]",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:Low_Dose_vs_Placebo:comparator_value_ci95"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:estimate",
+          "metric_key": "estimate",
+          "text": "-2.000",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:Low_Dose_vs_Placebo:estimate"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:ci95",
+          "metric_key": "ci95",
+          "text": "[-3.200, -0.800]",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:Low_Dose_vs_Placebo:ci95"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:Low_Dose_vs_Placebo:p_value",
+          "metric_key": "p_value",
+          "text": "0.0123",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:Low_Dose_vs_Placebo:p_value"
+        }
+      ]
+    },
+    {
+      "row_id": "comparison:TRT01A:High_Dose_vs_Placebo",
+      "row_depth": 0,
+      "row_headers": ["High Dose vs Placebo"],
+      "values": [
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:reference_group",
+          "metric_key": "reference_group",
+          "text": "Placebo",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:High_Dose_vs_Placebo:reference_group"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:reference_n",
+          "metric_key": "reference_n",
+          "text": "40",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:High_Dose_vs_Placebo:reference_n"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:reference_value_ci95",
+          "metric_key": "reference_value_ci95",
+          "text": "10.000 [8.500, 11.500]",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:High_Dose_vs_Placebo:reference_value_ci95"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:comparator_group",
+          "metric_key": "comparator_group",
+          "text": "High Dose",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:High_Dose_vs_Placebo:comparator_group"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:comparator_n",
+          "metric_key": "comparator_n",
+          "text": "41",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:High_Dose_vs_Placebo:comparator_n"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:comparator_value_ci95",
+          "metric_key": "comparator_value_ci95",
+          "text": "6.000 [4.700, 7.300]",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:High_Dose_vs_Placebo:comparator_value_ci95"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:estimate",
+          "metric_key": "estimate",
+          "text": "-4.000",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:High_Dose_vs_Placebo:estimate"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:ci95",
+          "metric_key": "ci95",
+          "text": "[-5.200, -2.800]",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:High_Dose_vs_Placebo:ci95"
+        },
+        {
+          "slot_id": "statement:0:target:CHG:comparison:all_vs_control:comparison:TRT01A:High_Dose_vs_Placebo:p_value",
+          "metric_key": "p_value",
+          "text": "<0.0001",
+          "status": "bound",
+          "atom_id": "statement:0:target:CHG:comparison:all_vs_control:comparison_id=comparison:TRT01A:High_Dose_vs_Placebo:p_value"
+        }
+      ]
+    }
+  ]
+}
