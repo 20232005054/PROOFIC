@@ -360,7 +360,7 @@ class DSLGenerationAgent(BaseAgent):
         table_spec: Dict[str, Any],
         semantic_mapping: Dict[str, Any]
     ) -> str:
-        """构建DSL生成prompt（使用真实的Proofic DSL语法）"""
+        """构建DSL生成prompt（优化版 - 更清晰的指令和约束）"""
         
         # 提取表格信息
         title = table_spec.get("title", "表格")
@@ -372,6 +372,7 @@ class DSLGenerationAgent(BaseAgent):
         # 获取Pattern信息
         pattern = semantic_mapping.get("pattern_id", table_type)
         pattern_name = semantic_mapping.get("pattern_name", "")
+        confidence = semantic_mapping.get("confidence", 0.0)
         
         # 获取Few-shot示例
         few_shot_examples = format_few_shot_prompt(pattern, limit=2)
@@ -380,46 +381,107 @@ class DSLGenerationAgent(BaseAgent):
         if not few_shot_examples.strip():
             few_shot_examples = format_few_shot_prompt(None, limit=2)
         
-        return f"""你是Proofic DSL代码生成专家，精通临床统计表格的DSL编写。
+        return f"""你是Proofic DSL代码生成专家，精通临床统计表格的DSL编写。你的任务是根据表格规格生成标准的Proofic DSL代码。
 
-任务：根据表格规格生成标准的Proofic DSL代码。
+# 核心原则
+1. 严格遵循Proofic DSL v1语法规范
+2. 使用CDISC标准变量名（必须大写）
+3. 确保代码可以被Proofic WASM成功编译
+4. 优先使用已验证的Pattern模板
 
-DSL语法规则：
-1. 使用四种主要语法类型：summary（描述统计）, contrast（组间对比）, model（模型分析）, listing（数据清单）
-2. 必需元素：
-   - use <数据集名称>  # ADSL, ADEFF, ADAE等
-   - pattern <Pattern类型>
-   - title "<表格标题>"
-   - end  # 结束标记
-3. 变量命名：
-   - 使用CDISC标准变量名（大写）
-   - 变量用 + 连接，例如：AGE+SEX+RACE
-   - 分组用 by 关键字，例如：by TRT01A
-4. 常用可选元素：
-   - population <人群标志>  # SAFFL, ITTFL, EFFFL
-   - where <过滤条件>  # 例如：where TRTEMFL = "Y"
-   - visit <访视变量>  # 例如：visit AVISIT
-   - method <统计方法>  # 例如：method ttest.independent
-   - report <输出项>  # 例如：report n, mean, sd, ci95, p_value
+# DSL语法规范
 
-Few-shot示例：
+## 四种主要语法类型
+- summary: 描述性统计（均值、标准差、频数等）
+- contrast: 组间对比（差值、置信区间、p值）
+- model: 模型分析（ANCOVA、MMRM、Cox回归等）
+- listing: 数据清单（受试者级别的明细数据）
+
+## 必需元素（缺一不可）
+```tdsl
+<syntax_type> <variables> [by <grouping>]
+  use <DATASET>           # 数据集名称（ADSL/ADEFF/ADAE/ADLB等）
+  pattern <pattern_id>    # Pattern类型
+  title "<表格标题>"       # 表格标题（双引号）
+  [可选元素...]
+end                       # 结束标记
+```
+
+## 常用可选元素
+- population <FLAG>: 分析人群（SAFFL/ITTFL/EFFFL）
+- where <条件>: 数据过滤（例如：where AVISIT = "Week 12"）
+- visit <变量>: 访视维度（例如：visit AVISIT）
+- method <方法>: 统计方法（例如：method ttest.independent）
+- report <输出项>: 输出统计量（例如：report n, mean, sd, ci95, p_value）
+- layout <布局>: 投影模式（例如：layout baseline_standard_layout）
+- stats <统计量>: 统计量配置（例如：stats continuous=mean_sd categorical=n_pct）
+
+## 变量命名规则
+1. 使用CDISC标准变量名（大写）：AGE, SEX, RACE, TRT01A, CHG, AVAL等
+2. 多个变量用 + 连接：AGE+SEX+RACE
+3. 分组用 by 关键字：by TRT01A
+4. 避免使用小写或中文变量名
+
+## 数据集映射
+- ADSL: 受试者级数据（人口统计学、基线特征）
+- ADEFF: 疗效数据（主要/次要终点）
+- ADAE: 不良事件数据
+- ADLB: 实验室检查数据
+- ADVS: 生命体征数据
+- ADCM: 合并用药数据
+- ADTTE: 生存数据
+
+# Few-shot示例
 
 {few_shot_examples}
 
-表格规格：
-- 标题: {title}
-- 类型: {table_type}
-- Pattern: {pattern_name} ({pattern})
-- 行变量: {', '.join(rows) if rows else '未指定'}
-- 列变量: {', '.join(columns) if columns else '未指定'}
-- 统计量: {', '.join(statistics) if statistics else '未指定'}
+# 当前任务
 
-要求：
-1. 严格遵循Proofic DSL语法
-2. 使用CDISC标准变量名（大写）
-3. 包含所有必需元素（use, pattern, title, end）
-4. 根据Pattern选择合适的语法类型（summary/contrast/model/listing）
-5. 只返回DSL代码，不要其他解释
+## 表格规格
+- **标题**: {title}
+- **类型**: {table_type}
+- **Pattern**: {pattern_name} ({pattern})
+  - 匹配置信度: {confidence:.2%}
+- **行变量**: {', '.join(rows) if rows else '未指定'}
+- **列变量**: {', '.join(columns) if columns else '未指定'}
+- **统计量**: {', '.join(statistics) if statistics else '未指定'}
+
+## 生成要求
+1. **语法类型选择**:
+   - 如果是描述统计 → 使用 summary
+   - 如果是组间对比 → 使用 contrast
+   - 如果是模型分析 → 使用 model
+   - 如果是数据清单 → 使用 listing
+
+2. **变量处理**:
+   - 将中文变量名映射为CDISC标准变量名
+   - 将小写变量名转换为大写
+   - 使用 + 连接多个变量
+   - 示例：["年龄", "性别"] → AGE+SEX
+
+3. **数据集推断**:
+   - 人口统计学变量（AGE, SEX, RACE）→ ADSL
+   - 疗效变量（CHG, AVAL, BASE）→ ADEFF
+   - 不良事件变量（AEDECOD, AESOC）→ ADAE
+   - 实验室变量（LBTEST, LBSTRESN）→ ADLB
+
+4. **Pattern匹配**:
+   - 优先使用匹配的Pattern: {pattern}
+   - 确保Pattern与语法类型一致
+   - 如果不确定，使用通用Pattern
+
+5. **质量检查**:
+   - 必须包含：use, pattern, title, end
+   - 变量名必须大写
+   - 语法必须正确
+   - 可以被Proofic编译
+
+## 输出格式
+只返回DSL代码，不要任何解释或注释。代码应该：
+- 以语法类型开头（summary/contrast/model/listing）
+- 包含所有必需元素
+- 以 end 结束
+- 格式清晰，缩进一致
 
 请生成DSL代码："""
     

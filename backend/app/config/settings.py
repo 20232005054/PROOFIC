@@ -43,8 +43,11 @@ class Settings(BaseSettings):
     @property
     def DATABASE_URL(self) -> str:
         """PostgreSQL连接URL（同步）"""
+        from urllib.parse import quote_plus
+        # URL编码密码，避免特殊字符问题
+        password = quote_plus(self.POSTGRES_PASSWORD)
         return (
-            f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
+            f"postgresql://{self.POSTGRES_USER}:{password}"
             f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
         )
     

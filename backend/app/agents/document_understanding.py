@@ -77,37 +77,78 @@ class DocumentUnderstandingAgent(BaseAgent):
             return self._get_default_spec()
     
     def _build_extraction_prompt(self, sap_text: str) -> str:
-        """构建提取prompt"""
+        """构建提取prompt（优化版 - 更精确的指令）"""
         
-        return f"""你是一个临床试验SAP文档分析专家。请从以下SAP文本中提取表格规格信息。
+        return f"""你是临床试验统计分析计划（SAP）文档分析专家，精通临床表格规格提取。
 
-SAP文本：
+# 任务目标
+从SAP文本中精确提取表格规格信息，为后续DSL代码生成提供准确的输入。
+
+# SAP文本
+```
 {sap_text}
+```
 
-请提取以下信息并以JSON格式返回：
-1. title: 表格标题
-2. description: 表格描述（简短说明）
-3. table_type: 表格类型（demographics/efficacy/safety/listing等）
-4. rows: 行变量列表（数组）
-5. columns: 列变量列表（数组）
-6. statistics: 统计量列表（数组，如n, mean, sd, median, min, max, p-value等）
+# 提取要求
 
-返回格式示例：
+## 1. title（表格标题）
+- 提取完整的表格标题
+- 保持原文格式（包括表格编号）
+- 示例："Table 14.1.1 Demographic and Baseline Characteristics"
+
+## 2. description（表格描述）
+- 简短说明表格内容（1-2句话）
+- 概括表格的主要目的
+- 示例："汇总安全性人群的人口统计学和基线特征"
+
+## 3. table_type（表格类型）
+选择最合适的类型：
+- **demographics**: 人口统计学、基线特征
+- **efficacy**: 疗效分析、终点分析
+- **safety**: 安全性、不良事件
+- **laboratory**: 实验室检查
+- **vitals**: 生命体征
+- **exposure**: 暴露量、用药情况
+- **disposition**: 受试者处置
+- **listing**: 数据清单
+
+## 4. rows（行变量）
+- 提取所有行维度的变量
+- 保持原文名称（中文或英文）
+- 示例：["Age (years)", "Sex", "Race", "Weight (kg)", "Height (cm)"]
+
+## 5. columns（列变量）
+- 提取所有列维度的变量
+- 通常是分组变量（治疗组、访视等）
+- 示例：["Drug A", "Drug B", "Placebo", "Total"]
+
+## 6. statistics（统计量）
+提取明确提到的统计量，常见的包括：
+- 描述统计：n, mean, sd, median, q1, q3, min, max
+- 频数统计：count, percent (%)
+- 推断统计：difference, ci95, p_value, hr, or
+- 避免使用泛指词（如"描述性统计"）
+
+# 输出格式
+严格按照以下JSON格式返回，不要添加任何解释：
+
 ```json
 {{
-  "title": "人口统计学特征表",
-  "description": "基线人口统计学特征",
-  "table_type": "demographics",
-  "rows": ["年龄", "性别", "种族"],
-  "columns": ["治疗组A", "治疗组B", "总计"],
-  "statistics": ["n", "mean", "sd", "median", "min", "max"]
+  "title": "表格标题",
+  "description": "表格描述",
+  "table_type": "表格类型",
+  "rows": ["行变量1", "行变量2", "..."],
+  "columns": ["列变量1", "列变量2", "..."],
+  "statistics": ["统计量1", "统计量2", "..."]
 }}
 ```
 
-注意：
-- 只返回JSON，不要其他解释
-- 如果信息不明确，使用合理的默认值
-- 统计量要具体（不要用"描述性统计"这种泛指）
+# 注意事项
+1. 如果某个字段信息不明确，使用合理的默认值
+2. 变量名保持原文（不要翻译）
+3. 统计量要具体明确
+4. 只返回JSON，不要markdown代码块标记
+5. 确保JSON格式正确（可解析）
 
 请开始提取："""
     

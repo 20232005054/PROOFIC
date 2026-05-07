@@ -7,14 +7,13 @@ from typing import Optional
 from loguru import logger
 
 from app.models.task import TaskListResponse, TaskDetailResponse
-from app.tools.task_store import task_store
+from app.tools.database_task_store import database_task_store
 
 router = APIRouter()
 
 
 @router.get("/tasks", response_model=TaskListResponse)
 async def list_tasks(
-    user_id: Optional[str] = Query(None, description="用户ID过滤"),
     status: Optional[str] = Query(None, description="状态过滤"),
     limit: int = Query(50, ge=1, le=100, description="每页数量"),
     offset: int = Query(0, ge=0, description="偏移量")
@@ -23,20 +22,18 @@ async def list_tasks(
     获取任务列表
     
     Query Parameters:
-    - user_id: 按用户ID过滤
     - status: 按状态过滤 (pending/running/completed/failed)
     - limit: 每页数量 (1-100)
     - offset: 偏移量
     """
     try:
-        tasks = task_store.list_tasks(
-            user_id=user_id,
-            status=status,
-            limit=limit,
-            offset=offset
-        )
+        tasks = database_task_store.list_tasks(limit=limit, offset=offset)
         
-        total = task_store.count_tasks(user_id=user_id, status=status)
+        # 如果有状态过滤，在内存中过滤
+        if status:
+            tasks = [t for t in tasks if t.status == status]
+        
+        total = len(tasks)
         
         return TaskListResponse(total=total, tasks=tasks)
     except Exception as e:
@@ -48,9 +45,12 @@ async def list_tasks(
 async def get_task(task_id: str):
     """获取任务详情"""
     try:
-        task = task_store.get_task(task_id)
+        task = database_task_store.get_task(task_id)
         if not task:
             raise HTTPException(status_code=404, detail=f"Task '{task_id}' not found")
+        
+        # 加载Agent执行记录
+        task.agent_executions = database_task_store.get_task_executions(task_id)
         
         return TaskDetailResponse(task=task)
     except HTTPException:
@@ -64,7 +64,7 @@ async def get_task(task_id: str):
 async def delete_task(task_id: str):
     """删除任务"""
     try:
-        success = task_store.delete_task(task_id)
+        success = database_task_store.delete_task(task_id)
         if not success:
             raise HTTPException(status_code=404, detail=f"Task '{task_id}' not found")
         
@@ -77,14 +77,16 @@ async def delete_task(task_id: str):
 
 
 @router.get("/tasks/stats/summary")
-async def get_task_stats(user_id: Optional[str] = Query(None)):
+async def get_task_stats():
     """获取任务统计"""
     try:
-        total = task_store.count_tasks(user_id=user_id)
-        pending = task_store.count_tasks(user_id=user_id, status="pending")
-        running = task_store.count_tasks(user_id=user_id, status="running")
-        completed = task_store.count_tasks(user_id=user_id, status="completed")
-        failed = task_store.count_tasks(user_id=user_id, status="failed")
+        tasks = database_task_store.list_tasks(limit=1000)
+        
+        total = len(tasks)
+        pending = len([t for t in tasks if t.status == "pending"])
+        running = len([t for t in tasks if t.status == "running"])
+        completed = len([t for t in tasks if t.status == "completed"])
+        failed = len([t for t in tasks if t.status == "failed"])
         
         return {
             "total": total,

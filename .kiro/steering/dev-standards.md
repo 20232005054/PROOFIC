@@ -277,6 +277,37 @@ refactor(llm): 统一LLM调用接口
 
 ---
 
+## 文件创建规范
+
+### ❌ 禁止随意创建的文件
+1. **测试脚本** - 临时测试脚本不应提交到代码库
+   - ❌ `test_*.py` 在根目录或backend根目录
+   - ✅ 正式测试放在 `backend/tests/` 目录
+   - ✅ 使用pytest框架编写规范测试
+
+2. **说明文档** - 临时说明文档不应提交
+   - ❌ `*_SUMMARY.md`, `*_PROGRESS.md`, `NEXT_STEPS.md`
+   - ❌ 根目录的临时markdown文件
+   - ✅ 正式文档放在 `docs/` 目录
+   - ✅ 项目说明更新 `README.md`
+
+3. **测试结果文件** - 测试输出不应提交
+   - ❌ `test_results.json`, `*.log`, `*.tmp`
+   - ✅ 添加到 `.gitignore`
+
+### ✅ 允许创建的文件
+1. **正式测试** - `backend/tests/test_*.py`
+2. **正式文档** - `docs/*.md`
+3. **配置文件** - `.env.example`, `config.yaml`
+4. **源代码** - `app/`, `src/` 下的代码文件
+
+### 清理原则
+- 开发过程中的临时文件应及时删除
+- 提交前检查是否有临时文件
+- 使用 `.gitignore` 忽略临时文件
+
+---
+
 ## 配置管理
 
 ```python

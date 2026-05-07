@@ -4,17 +4,16 @@ DSL生成API - 集成优化和审核Agent
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, HTTPException
 from loguru import logger
-import uuid
 from datetime import datetime
 
 from app.models.schemas import DSLGenerationRequest, DSLGenerationResponse, WSMessage
-from app.models.task import GenerationTask, AgentExecution, TaskStatus
+from app.models.task import TaskStatus
 from app.agents.document_understanding import DocumentUnderstandingAgent
 from app.agents.semantic_mapping import SemanticMappingAgent
 from app.agents.dsl_generation import DSLGenerationAgent
 from app.agents.optimization import OptimizationAgent
 from app.agents.review import ReviewAgent
-from app.tools.task_store import task_store
+from app.tools.database_task_store import database_task_store
 
 router = APIRouter()
 
@@ -40,15 +39,11 @@ async def generate_dsl_stream(websocket: WebSocket):
         user_id = data.get("user_id", "unknown")
         
         # 创建任务
-        task_id = str(uuid.uuid4())
-        task = GenerationTask(
-            task_id=task_id,
-            user_id=user_id,
-            sap_text=sap_text,
-            status=TaskStatus.RUNNING,
-            started_at=datetime.now()
-        )
-        task_store.create_task(task)
+        task = database_task_store.create_task(sap_text=sap_text)
+        task_id = task.id
+        
+        # 更新任务状态为运行中
+        database_task_store.update_task(task_id, status=TaskStatus.RUNNING)
         
         logger.info(f"创建任务: {task_id}")
         
@@ -62,8 +57,12 @@ async def generate_dsl_stream(websocket: WebSocket):
         doc_result = await doc_agent.execute({"sap_text": sap_text})
         table_spec = doc_result["table_spec"]
         
-        task.table_spec = table_spec
-        task_store.update_task(task_id, task)
+        # 记录Agent执行
+        database_task_store.add_agent_execution(
+            task_id=task_id,
+            agent_name="document_understanding",
+            input_data={"sap_text": sap_text[:100] + "..."}
+        )
         
         await websocket.send_json(WSMessage(
             type="progress",
@@ -80,8 +79,12 @@ async def generate_dsl_stream(websocket: WebSocket):
         semantic_result = await semantic_agent.execute({"table_spec": table_spec})
         semantic_mapping = semantic_result["semantic_mapping"]
         
-        task.semantic_mapping = semantic_mapping
-        task_store.update_task(task_id, task)
+        # 记录Agent执行
+        database_task_store.add_agent_execution(
+            task_id=task_id,
+            agent_name="semantic_mapping",
+            input_data={"table_spec": table_spec}
+        )
         
         await websocket.send_json(WSMessage(
             type="progress",
@@ -99,9 +102,15 @@ async def generate_dsl_stream(websocket: WebSocket):
         dsl_code = dsl_result["dsl_code"]
         validation_result = dsl_result["validation_result"]
         
-        task.dsl_code = dsl_code
-        task.validation_result = validation_result
-        task_store.update_task(task_id, task)
+        # 更新任务DSL代码
+        database_task_store.update_task(task_id, dsl_code=dsl_code)
+        
+        # 记录Agent执行
+        database_task_store.add_agent_execution(
+            task_id=task_id,
+            agent_name="dsl_generation",
+            input_data={"table_spec": table_spec, "semantic_mapping": semantic_mapping}
+        )
         
         await websocket.send_json(WSMessage(
             type="progress",
@@ -118,8 +127,15 @@ async def generate_dsl_stream(websocket: WebSocket):
         opt_result = await opt_agent.execute({"dsl_code": dsl_code, "table_spec": table_spec})
         optimized_code = opt_result["optimized_code"]
         
-        task.optimized_code = optimized_code
-        task_store.update_task(task_id, task)
+        # 更新任务优化后的代码
+        database_task_store.update_task(task_id, dsl_code=optimized_code)
+        
+        # 记录Agent执行
+        database_task_store.add_agent_execution(
+            task_id=task_id,
+            agent_name="optimization",
+            input_data={"dsl_code": dsl_code[:100] + "..."}
+        )
         
         await websocket.send_json(WSMessage(
             type="progress",
@@ -139,10 +155,19 @@ async def generate_dsl_stream(websocket: WebSocket):
             "table_spec": table_spec
         })
         
-        task.review_result = review_result
-        task.status = TaskStatus.COMPLETED
-        task.completed_at = datetime.now()
-        task_store.update_task(task_id, task)
+        # 更新任务状态为完成
+        database_task_store.update_task(
+            task_id,
+            status=TaskStatus.COMPLETED,
+            generation_method="agent_pipeline"
+        )
+        
+        # 记录Agent执行
+        database_task_store.add_agent_execution(
+            task_id=task_id,
+            agent_name="review",
+            input_data={"dsl_code": optimized_code[:100] + "..."}
+        )
         
         await websocket.send_json(WSMessage(
             type="progress",
@@ -168,11 +193,11 @@ async def generate_dsl_stream(websocket: WebSocket):
     except Exception as e:
         logger.error(f"WebSocket错误: {e}", exc_info=True)
         if task_id:
-            task = task_store.get_task(task_id)
-            if task:
-                task.status = TaskStatus.FAILED
-                task.error = str(e)
-                task_store.update_task(task_id, task)
+            database_task_store.update_task(
+                task_id,
+                status=TaskStatus.FAILED,
+                error_message=str(e)
+            )
         try:
             await websocket.send_json(WSMessage(type="error", data={"message": str(e)}).model_dump(mode="json"))
         except:

@@ -21,6 +21,9 @@ engine = create_engine(
     max_overflow=10,
     pool_pre_ping=True,  # 连接前检查
     echo=settings.DEBUG,  # 开发环境打印SQL
+    connect_args={
+        "client_encoding": "utf8"  # 设置客户端编码为UTF-8
+    }
 )
 
 # 创建会话工厂
