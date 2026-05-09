@@ -1,0 +1,13 @@
+Table 14.3.1 Treatment-Emergent Adverse Events
+
+Summary of adverse events by system organ class.
+
+Variables:
+- Any AE
+- Serious AE
+- AE leading to discontinuation
+
+Statistics: n (%)
+Grouping: by Treatment Group
+Population: Safety Analysis Set
+Dataset: ADAE

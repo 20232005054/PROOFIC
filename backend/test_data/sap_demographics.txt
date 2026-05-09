@@ -1,0 +1,13 @@
+Table 14.1.1 Demographics and Baseline Characteristics
+
+This table will summarize demographic characteristics for the Safety population.
+
+Variables:
+- Age (years)
+- Sex (Male/Female)
+- Weight (kg)
+- Height (cm)
+
+Statistics: n, mean, SD, median, min, max for continuous; n (%) for categorical
+Grouping: by Treatment Group (TRT01A)
+Dataset: ADSL

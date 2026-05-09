@@ -1,0 +1,10 @@
+Table 14.2.1 Primary Efficacy Analysis
+
+Analysis of primary efficacy endpoint.
+
+Endpoint: Change from baseline in Disease Activity Score (DAS28)
+Analysis: ANCOVA with baseline as covariate
+Statistics: LS mean, SE, 95% CI, p-value
+Comparison: Active vs Placebo
+Population: Full Analysis Set
+Dataset: ADEFF

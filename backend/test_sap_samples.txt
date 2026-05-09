@@ -1,0 +1,163 @@
+# SAP测试样本文档
+
+## 样本1：人口统计学表格（Demographics）
+Table 14.1.1 Demographics and Baseline Characteristics
+
+This table will summarize demographic characteristics for the Safety population.
+
+Variables to include:
+- Age (years)
+- Sex (Male/Female)
+- Race (White/Black/Asian/Other)
+- Weight (kg)
+
+Statistics: n, mean, SD, median, min, max for continuous variables; n (%) for categorical
+Grouping: by Treatment Group (TRT01A)
+
+---
+
+## 样本2：不良事件表格（Adverse Events）
+Table 14.3.1 Summary of Treatment-Emergent Adverse Events
+
+This table will present the number and percentage of subjects experiencing adverse events.
+
+Variables:
+- Any AE
+- Serious AE
+- AE leading to discontinuation
+- AE related to study drug
+
+Statistics: n (%)
+Grouping: by Treatment Group
+Population: Safety Analysis Set
+
+---
+
+## 样本3：实验室检查表格（Lab Results）
+Table 14.3.5 Laboratory Test Results - Chemistry
+
+Summary of chemistry laboratory values at baseline and end of treatment.
+
+Parameters:
+- ALT (U/L)
+- AST (U/L)
+- Creatinine (mg/dL)
+- Glucose (mg/dL)
+
+Statistics: n, mean, SD, median, min, max
+Timepoints: Baseline, Week 12
+Grouping: by Treatment Group
+
+---
+
+## 样本4：疗效终点表格（Efficacy Endpoints）
+Table 14.2.1 Primary Efficacy Analysis
+
+Analysis of primary efficacy endpoint: change from baseline in disease score.
+
+Endpoint: Disease Activity Score (DAS28)
+Analysis: ANCOVA with baseline as covariate
+Statistics: LS mean, SE, 95% CI, p-value
+Comparison: Active vs Placebo
+Population: Full Analysis Set
+
+---
+
+## 样本5：生命体征表格（Vital Signs）
+Table 14.3.3 Vital Signs Summary
+
+Summary of vital signs measurements.
+
+Parameters:
+- Systolic BP (mmHg)
+- Diastolic BP (mmHg)
+- Heart Rate (bpm)
+- Temperature (°C)
+
+Statistics: n, mean, SD, change from baseline
+Visits: Baseline, Week 4, Week 8, Week 12
+Grouping: by Treatment Group
+
+---
+
+## 样本6：暴露量表格（Exposure）
+Table 14.1.3 Study Drug Exposure
+
+Summary of study drug exposure duration and compliance.
+
+Variables:
+- Duration of exposure (days)
+- Total dose (mg)
+- Compliance rate (%)
+
+Statistics: n, mean, SD, median, min, max
+Grouping: by Treatment Group
+Population: Safety Analysis Set
+
+---
+
+## 样本7：既往病史表格（Medical History）
+Table 14.1.2 Medical History
+
+Summary of subjects' medical history by system organ class.
+
+Categories:
+- Cardiovascular disorders
+- Gastrointestinal disorders
+- Respiratory disorders
+- Metabolic disorders
+
+Statistics: n (%)
+Grouping: by Treatment Group
+Population: Safety Analysis Set
+
+---
+
+## 样本8：合并用药表格（Concomitant Medications）
+Table 14.1.4 Concomitant Medications
+
+Summary of concomitant medications by ATC class.
+
+Variables:
+- Any concomitant medication
+- By ATC Level 2 class
+
+Statistics: n (%)
+Grouping: by Treatment Group
+Population: Safety Analysis Set
+
+---
+
+## 样本9：受试者处置表格（Disposition）
+Table 14.1.0 Subject Disposition
+
+Summary of subject disposition and study completion.
+
+Categories:
+- Enrolled
+- Completed study
+- Discontinued (with reasons)
+  - Adverse event
+  - Lack of efficacy
+  - Withdrawal of consent
+  - Lost to follow-up
+
+Statistics: n (%)
+Grouping: by Treatment Group
+
+---
+
+## 样本10：协议偏离表格（Protocol Deviations）
+Table 14.1.5 Major Protocol Deviations
+
+Summary of major protocol deviations.
+
+Categories:
+- Inclusion/exclusion criteria violations
+- Prohibited medication use
+- Missed visits
+- Dosing errors
+
+Statistics: n (%)
+Grouping: by Treatment Group
+Population: All enrolled subjects

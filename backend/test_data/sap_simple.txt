@@ -1,0 +1,6 @@
+Table 1 Demographics
+
+Age, Sex, Weight by Treatment Group
+
+Statistics: n, mean, SD
+Dataset: ADSL

@@ -1,0 +1,13 @@
+Table 14.3.5 Laboratory Test Results
+
+Summary of chemistry laboratory values.
+
+Parameters:
+- ALT (U/L)
+- AST (U/L)
+- Creatinine (mg/dL)
+
+Statistics: n, mean, SD, median, min, max
+Timepoints: Baseline, Week 12
+Grouping: by Treatment Group
+Dataset: ADLB

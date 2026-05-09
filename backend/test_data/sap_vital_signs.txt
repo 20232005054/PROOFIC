@@ -1,0 +1,13 @@
+Table 14.3.3 Vital Signs Summary
+
+Summary of vital signs measurements.
+
+Parameters:
+- Systolic BP (mmHg)
+- Diastolic BP (mmHg)
+- Heart Rate (bpm)
+
+Statistics: n, mean, SD, change from baseline
+Visits: Baseline, Week 4, Week 8, Week 12
+Grouping: by Treatment Group
+Dataset: ADVS
